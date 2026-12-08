@@ -1,0 +1,60 @@
+<!-- Generated from documentation/ by sync_github_wiki.mjs -->
+# Instrument Automation Clips
+
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Performance) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Controller-Sequencers) | [Next](https://github.com/thomassresearch/orchestron/wiki/Live-Status-And-Safety-Controls)
+
+Choose **Add controller lanes** in the instrument header to select individual mapped controls and fixed `midictrl` CCs. Start with empty lanes or four-beat curves, or select a musical clip first to match its duration. **Automation** shows or hides the resulting lanes.
+
+The dialog lists performance controls with assigned MIDI CCs and `midictrl` opcodes whose Controller input is an integer from 0 to 127 or a direct `const_i` connection. Calculated numbers are omitted. Controls reading the same CC share one lane across the instrument’s musical tracks.
+
+![Three of five controllers selected for a Studio Synth clip](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/arranger-add-controller-lanes.png)
+
+Tick the CCs you want, or use **Select all** and clear any you want to leave out. Choose a starting point and click **Apply**.
+
+- **Empty lanes** adds timelines without clips. Double-click an empty position to create a four-beat curve at the nearest quarter beat.
+- **Match selected clip** appears when you first select a musical clip header. The curve spans the full window, including joined clips.
+- **Four master beats from beat one** creates a short curve at the beginning of the song.
+
+Existing lanes are marked and can receive additional curves. Standalone tracks, including arpeggiators, offer **Add controller lanes** in the Inspector. Where several instruments receive the source channel, choose the rack instance in **Automation instrument**.
+
+![Studio Piano with two shared automation timelines beneath its musical lanes](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/arranger-parallel-instrument-lanes.png)
+
+Each new clip contains one equally long curve with zero source offset and Once playback. For a CC read only by `midictrl`, enter an **Initial MIDI value** from 0 to 127. It defaults to zero. If a performance control shares the CC, the first such control in patch order supplies the current rack value through its linear, logarithmic or Boolean mapping.
+
+Generating again preserves existing automation with the same start and length. Other overlaps reject the entire operation. Automation clips can subsequently move, trim, loop or disappear independently. Deleting their source clip or source lane leaves automation intact. Bound automation can exceed 16 controller lanes, within the arranger's 72-lane total; generic controller sequencers retain their 16-device limit.
+
+## Edit a slow curve inside its clip
+
+Expand the automation lane and select its curve preview, or double-click the pattern header. Click the curve background to add a point, drag to move it, and double-click an interior point to remove it. Clip headers still move clips, borders trim them, and pattern headers select or move structure. Zoom, scrolling, nested groups, repeated occurrences and source offsets preserve the curve's original coordinates.
+
+The counter allows **10 points including both endpoints**. Endpoint positions stay fixed; their values are independent. Endpoint dragging retains the existing three-unit snapping and Shift override. Use shorter, looped patterns for fast movements.
+
+**Curve duration · master beats** stretches the normalized curve without changing its points or the clip window. **Use clip length** copies the selected window's duration. Trimming crops the existing content. Extending Song end leaves existing curves at their saved durations. Curves can span up to the arrangement limit of 1,000,000 master beats.
+
+Shared curves follow the same [editing scope and saving rules](https://github.com/thomassresearch/orchestron/wiki/Pattern-Pads-And-Pad-Looper#edit-and-save) as musical patterns, including when editing their inline points. Press **Play** and drag a point to hear the curve as the song passes through its clip. Select the instrument track and open **Controllers** to watch its mapped knob follow the edited curve. The curve stays visible on its track. For note instruments, listen to the next note or phrase to hear its new setting.
+
+![The Synth Bass Tone knob following an unsaved automation curve during song playback](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/arranger-live-curve-preview.png)
+
+The arranger **Cancel** restores the committed curve and other pending edits during playback. Use the shared **Apply** to keep them together. **Play edit** loops the selected draft independently of the song position. Performance save, autosave and native/CSD export retain committed definitions; unsaved curves remain session-only. Committed edits use arranger Undo/Redo. Undo can remove newly generated curves and keeps earlier musical edits available. A mapping change that splits or merges automation lanes starts a new clip history.
+
+![Editing an instrument's CC curve directly inside a song-length clip](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/clip-arranger-instrument-automation.png)
+
+## Routing and reassignment
+
+Set the shared MIDI channel in the instrument header. Its automation follows channel changes automatically. The curve editor shows the assigned CC. Changing one mapped CC retargets the lane and preserves its music. If controls sharing a lane move to different CCs, their complete automation is copied into independent lanes.
+
+When mappings merge, identical automation combines automatically. If candidates differ, choose which complete lane survives; **Cancel** preserves both the old mapping and all automation. Save or discard affected automation drafts before changing assignments. Live changes prepare first. If preparation fails, the previous playing configuration remains in place and the error is shown.
+
+Off mappings, removed controls and missing instruments retain their automation with a suspended warning. Suspended lanes send no MIDI. Reassignment uses the same split/merge rules. Removing the instrument groups its notes and curves under **Unassigned instrument**. Choose **Assign instrument** to reconnect them together. Curves resume when the destination has matching mapped controls.
+
+## Step mode and compatibility
+
+Step Mode and [Gate Mode](https://github.com/thomassresearch/orchestron/wiki/Controller-Sequencers#gate-mode) share local timing controls and Reset Value. Each has its own 128 cells. Shortening the grid keeps hidden cells. Switching modes applies to the lane and preserves all three datasets. The curve duration is independent of the grid.
+
+To generate another curve on a Step or Gate automation lane, switch that lane back to Curve Mode first. Generation preserves its existing music and does not change the lane mode for you.
+
+Use a current Orchestron version when sharing performances with instrument automation. Older performances retain their existing generic controller behavior.
+
+For note instruments, mapped performance settings affect newly started notes or phrases. Continuous controls marked **Live** can change during playback; **Requires restart** controls retain their values until restart. See [Using Performance Controls](https://github.com/thomassresearch/orchestron/wiki/Performance-Controllers).
+
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Performance) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Controller-Sequencers) | [Next](https://github.com/thomassresearch/orchestron/wiki/Live-Status-And-Safety-Controls)

@@ -1,0 +1,186 @@
+<!-- Generated from documentation/ by sync_github_wiki.mjs -->
+# Performance Import / Export
+
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Performance) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Live-Status-And-Safety-Controls) | [Next](https://github.com/thomassresearch/orchestron/wiki/Supplied)
+
+<a id="performance-export-export"></a>
+
+<a id="what-gets-exported"></a>
+
+<a id="offline-render-export-export-csd-midi--export-csd-score"></a>
+
+<a id="performance-import-import"></a>
+
+<a id="1-full-orchestron-performance-export-recommended"></a>
+
+<a id="2-raw-sequencer-snapshot-json"></a>
+
+<a id="import-options-dialog-performance-bundle"></a>
+
+<a id="conflict-resolution-dialog"></a>
+
+<a id="for-patches"></a>
+
+<a id="for-performance"></a>
+
+<a id="patch-id-remapping-during-performance-import"></a>
+
+<a id="import-validation-resolvable-instruments-required"></a>
+
+<a id="related-workflows"></a>
+
+<a id="mixer-snapshot"></a>
+
+<a id="performance-controller-settings-version-12"></a>
+
+<a id="midi-controller-channel-selections-version-13"></a>
+
+<a id="internal-master-version-14"></a>
+
+<a id="saved-patterns-and-arrangement"></a>
+
+<a id="performance-controller-midi-assignments"></a>
+
+<a id="clip-transposition"></a>
+
+Choose **Perform → Project → Export…**. Select **Performance** to keep editing in Orchestron, **Audio file** to listen or share, or **Csound** to render externally.
+
+To move a few editable clips between songs on this installation, use [Song Materials](https://github.com/thomassresearch/orchestron/wiki/Multitrack-Arranger#reuse-music-across-performances). Exporting a performance includes the parts inserted into it. The rest of the materials library stays on this installation.
+
+## Choose an export
+
+| Action | Use it for | Result |
+| --- | --- | --- |
+| Audio file | Listen, share or master the mix | Stereo WAV, AIFF, FLAC or MP3 |
+| Performance | Backup, sharing or later editing in Orchestron | A native `.orch.json` or `.orch.zip` bundle |
+| History → Export with history | Transfer the saved working copy and all its branches | One `.orch.project.zip` archive |
+| Csound (MIDI) | Offline rendering with a separate MIDI score | A ZIP containing CSD, MIDI, assets and rendering instructions |
+| Csound (SCORE) | Offline rendering with notes and controllers in the Csound score | A ZIP containing CSD, assets, rendering instructions and any warnings |
+
+Save open musical and structural drafts before exporting. Temporary auditions are not authored content. Exporting does not replace **Save Performance** in your library.
+
+## Native performance export
+
+Choose **Project → Export… → Performance** in any Perform view. The bundle preserves the project’s audio engine settings, the whole rack, instrument definitions, routes, Master and inserts, mixer settings, device names and channels, saved patterns, arrangement, transposition, instrument settings and MIDI mappings. Arranger Undo/Redo history is also retained when compatible.
+
+When instruments use uploaded audio samples, SoundFonts or analysis files, Orchestron creates a ZIP containing the required assets. Otherwise it can use JSON. Keep the downloaded bundle intact for importing on another machine.
+
+[Sample Player](https://github.com/thomassresearch/orchestron/wiki/Sample-Player) bundles keep every instance’s note map, including unused
+instances, and include both the original uploads and the audio prepared for playback.
+
+DX7 rack instances retain their original SysEx cartridges in native performance bundles. Both CSD exports include the original `.syx` files for every loaded slot on exported instances, including inactive slots. Identical cartridges share a file. The package README lists the assignments. The orchestra embeds the voices used for playback. The asset-folder choice also applies to DX7 cartridges.
+
+## Transfer a project with its history
+
+1. Open the saved project. If you want current edits in its working copy, choose **Save Performance** first.
+2. In **Project → History**, choose **Export with history**. The ZIP includes the last saved working copy, every named checkpoint, their instrument definitions, and the audio files those snapshots use. You can export while viewing any branch.
+3. On the destination installation, stop the instruments, open **Project → Import** and select the ZIP. Choose a **Destination folder** and **Import as new project**. To create a folder first, use **Project → New folder**.
+4. The imported working copy opens. In **History**, you can load any earlier checkpoint and branch from it. **Branch from here** follows the working copy’s saved position in the tree.
+
+Each import creates an independent project. If the folder already contains a performance with the same name, the imported working copy gets a copy suffix.
+
+![Importing a saved working copy and its versions into a selected folder](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/perform-project-archive-import.png)
+
+## Import a performance
+
+1. Choose **Project → Import** and select an Orchestron performance bundle.
+2. In the import options, choose whether to import the performance, its patch definitions, or both. Import both for a self-contained transfer.
+3. Resolve any existing names in the conflict dialog.
+4. Check the rack and routing, then play and save the imported performance.
+
+![Choose the performance and patch definitions to import](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/perform_import_options_dialog.png)
+
+For patch-name conflicts, choose overwrite, rename or skip. For the performance itself, choose overwrite or rename; to omit the performance, change the import options instead. Skipping patch definitions requires suitable instruments to exist in the destination library. Import validation reports unresolved instrument assignments.
+
+![Resolve existing patch and performance names](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/perform_import_conflict_dialog.png)
+
+## Render an audio file
+
+1. Save open arrangement edits, set a finite song end and disable looping.
+2. Choose **Project → Export… → Audio file**. Select a format and sample rate. Orchestron renders directly at **48 kHz** by default or **44.1 kHz** with a one-sample control interval (`ksmps=1`). Live engine settings stay unchanged.
+3. Choose the bit depth or MP3 bitrate. Leave normalization off to preserve the mix, or enable it to set the highest sample peak to −1 dBFS. If a conversion may clip, you can still choose normalization before encoding.
+4. Choose **Render audio**. The export captures the arrangement and mix at that moment. Choose **Minimize** to keep editing or open **Project → Export…** again to start another render.
+5. The browser tries to download each file when it is ready. If it blocks multiple downloads, select the progress bar and choose **Download** for each file you need.
+
+![Audio export with WAV, sample rate, bit depth and normalization controls](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/performance-audio-export.png)
+
+| Format | Choose it for | Options |
+| --- | --- | --- |
+| WAV | Mastering and further mixing with extra headroom | 32-bit float (default), 24-bit or 16-bit PCM |
+| AIFF | Audio workstation interchange | 24-bit (default) or 16-bit PCM |
+| FLAC | Smaller lossless copies | 24-bit (default) or 16-bit |
+| MP3 | Sharing and listening | 320 (default), 256, 192 or 128 kbps |
+
+The duration estimate includes two seconds for effects. One-shot samples near the end can extend it. The progress bar measures rendered audio time, so a difficult passage can take longer than its playing time. MIDI events are delivered at their calculated sample positions. Timing may differ slightly from a separate MIDI file.
+
+![Rendering progress with elapsed and remaining time, speed, Minimize and Cancel](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/performance-audio-progress.png)
+
+### Follow background exports
+
+The thin bar below **Project** shows a different export every second. For example, **2/5** means you are looking at the second of five exports. Hover over the bar or focus it with the keyboard to pause the rotation. When space is tight, look for an underline and a count on **Project**. Exports continue while you use **Instrument Design** or **Audio Settings**. Return to **Perform** to check progress.
+
+![Progress below Project while five audio exports run](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/background-tasks-toolbar.png)
+
+Select the bar to reopen a single task or see all **Background tasks**. Choose **Details** to check timing or respond to a clipping warning. **Cancel** stops only that export and removes its unfinished audio. To stop every active export, choose **Cancel all** and confirm. **Clear completed** removes finished tasks from the list without affecting downloaded files.
+
+![Background tasks with individual progress bars, Details, Cancel and Cancel all](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/background-tasks-list.png)
+
+By default you can have five active exports in one tab. Queued exports and those waiting for a decision also count. When you reach the limit, wait for a task to finish or cancel one. You can still export an editable performance or Csound package.
+
+By default, the server cancels a render after 15 minutes without contact. Each successful status check restarts the full 15-minute countdown. Returning to the same tab before the timeout lets it reconnect. Use **Download** for restored results. Completed files expire after 30 minutes. The default maximum length is 30 minutes including tails. An unavailable format requires server support.
+
+## Render with Csound
+
+1. Finish the arrangement and set a finite song end. Disable looping for the offline export.
+2. Open **Project → Export… → Csound** and select **MIDI** or **SCORE**.
+3. When the performance uses instrument opcodes, samples or cartridges that need companion files, leave **Place companion files in the assets/ subfolder** checked to keep them in `assets/`, or clear it to put them beside the CSD. For SCORE exports with controller sequencers, choose **Maximum deviation** in the same dialog. Select **Export CSD** to continue.
+4. Extract the ZIP. Open the included `README.txt` and run its Csound command from the extracted directory.
+5. Read `WARNINGS.txt` when present before relying on the rendered result.
+
+The packages render at **48 kHz**, `ksmps=1`, with **32-bit float WAV** output and effect release tails. Keep those settings when you need the documented timing and controller accuracy. Floating-point output retains headroom; check levels before converting to an integer audio format.
+
+Live playback and both exports use the same Csound synthesis code for **fm_dx7**. For a sample-by-sample comparison, set the live performance to 48 kHz and `ksmps=1` and use the same preset, note and controller timings, and mix. A different live control interval changes when the DX7 envelopes update.
+
+Both modes include instrument instance settings and seed enabled manual MIDI controller values on their selected channels. Live keyboard gestures are not recordings and are not added to the exported arrangement.
+
+Each user-defined instrument opcode (UDO) has its own `.udo` file, including helper opcodes. Instruments that use the same opcode share one file. To edit its implementation, follow the `#include` path in the main CSD. Keep the extracted folder structure when moving or sharing a render package.
+
+The folder choice also applies to Sample Player audio, GEN01 samples, SoundFonts, DX7 cartridges and analysis files.
+The CSD resolves these files relative to its extracted folder. A Sample Player note triggered just
+before the end of the range can play to completion before the effect tail ends.
+
+## Controller accuracy
+
+Both exports include [Gate Mode](https://github.com/thomassresearch/orchestron/wiki/Controller-Sequencers#gate-mode) pulses, HOLD extensions and automatic resets. Curve approximation does not change gate timing.
+
+SCORE export preserves eligible original controller curves. Where a curve needs approximation, **Maximum deviation** accepts **1–10 CC units**, default **1**, on the 0–127 MIDI scale. A larger allowance can reduce data at the cost of accuracy. Changing the allowance may have no effect when original curves can be used directly. Step patterns and abrupt resets retain their events.
+
+![Csound export with event source and companion-file location](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/performance-csound-export.png)
+
+Any actual curve approximation is described in the exported warnings. MIDI export retains the captured MIDI events.
+
+## Which instruments are rendered
+
+Native bundles retain the complete rack. Offline CSD exports select note instruments assigned to devices and continuous instruments used by routes, Master or inserts. Assigned devices count even when stopped or empty. Continuous generators with direct output are included; unused rack instances and their exclusive assets are omitted.
+
+Bypassed inserts pass their inputs onward without processing. Their exclusive assets are omitted from the CSD package, while native bundles preserve them for later use. Direct output paths retain their documented Master bypass behavior.
+
+## Assets and export limits
+
+Upload or import samples, SoundFonts and analysis files through Orchestron. Raw backend filesystem paths cannot be used as substitutes for bundled assets.
+
+Offline exports must be finite. The range and its absolute end are limited to 65,536 transport steps, with at most 16 notes on one step and an event budget of 200,000. If an export exceeds a limit, shorten or simplify the exported arrangement.
+
+Native export and import share a default limit of 128 MiB for the performance and its embedded instrument definitions together. For ZIP files, the limit applies to the unpacked JSON. CSD export requests use the same limit. Saving a performance and recovering the workspace each have a separate 128 MiB default. If you transfer a bundle between installations, check that the destination allows the same sizes.
+
+Orchestron uploads your file once while you choose how to handle conflicts. Cancelling clears the temporary copy. If the preview expires after 15 minutes, select the file again. The original file stays unchanged.
+
+## Compatibility and recovery
+
+Use a current Orchestron version to open performances using newer features. Older supported performances retain their music when imported; missing newer settings receive defaults. Review routing and the internal Master when opening older files. Incompatible arranger history may be discarded with a notice while the performance remains usable.
+
+A raw sequencer snapshot is also accepted for legacy workflows, but it is not a self-contained instrument bundle. Prefer native exports for backups and transfer.
+
+See [saving and workspace recovery](https://github.com/thomassresearch/orchestron/wiki/Persistence-And-Defaults), [instrument import/export](https://github.com/thomassresearch/orchestron/wiki/Instrument-Import-Export), or the [optional authoring tools](https://github.com/thomassresearch/orchestron/wiki/Performance-Creator-Skill). Developers can consult the [export technical reference](https://github.com/thomassresearch/orchestron/blob/main/specifications/manual-reference/performance_import_export.md).
+
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Performance) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Live-Status-And-Safety-Controls) | [Next](https://github.com/thomassresearch/orchestron/wiki/Supplied)
