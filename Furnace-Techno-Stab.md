@@ -1,0 +1,37 @@
+<!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [Instrument and Effect Guide](https://github.com/thomassresearch/orchestron/wiki/Instrument-and-Effect-Guide) › [Supplied Instruments](https://github.com/thomassresearch/orchestron/wiki/Instruments) › [Plucks, Bells and Stabs](https://github.com/thomassresearch/orchestron/wiki/Plucks) › Furnace Techno Stab
+
+# Furnace Techno Stab
+
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Plucks) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Fm-Metal) | [Next](https://github.com/thomassresearch/orchestron/wiki/Prism-Fm-Pluck) | [Instruments A–Z](https://github.com/thomassresearch/orchestron/wiki/Instrument-Index)
+
+Play your own short chord on the offbeat. Each key contributes one pitch, so you can move between single-note stabs and full chords without changing patches.
+
+## Play the instrument
+
+[Download Furnace Techno Stab](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/Furnace_Techno_Stab.orch.instrument.json) and import the file in **Instrument Design → File → Import**. Save the instrument. With the engine stopped, add it in **Perform → Mix → Rack** and route its stereo output to **Master**.
+
+## Performance controls
+
+Use **Tone** to set the brightness after the attack. Shorten **Decay** until the chord clears the kick. Raise **Drive** for more bite and check the level again with the whole chord.
+
+| Control | Range | Default |
+| --- | --- | --- |
+| Tone (Hz) | 200 to 6000 | 1100 |
+| Decay (s) | 0.06 to 1 | 0.22 |
+| Drive | 1 to 8 | 2 |
+
+![Furnace Techno Stab controls in Perform](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/supplied/furnace_techno_stab_controls.png)
+
+<!-- pagebreak -->
+
+## Instrument graph
+
+A saw and a square wave share the played pitch. Saturation adds harmonics before a resonant filter sweeps down. A high-pass filter keeps the low end clear.
+
+![Furnace Techno Stab signal path in Instrument Design](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/supplied/furnace_techno_stab_graph.png)
+
+See the [filter nodes](https://github.com/thomassresearch/orchestron/wiki/Supported-Opcodes#filter) in the Opcode and Building Block Reference.
+
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Plucks) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Fm-Metal) | [Next](https://github.com/thomassresearch/orchestron/wiki/Prism-Fm-Pluck) | [Instruments A–Z](https://github.com/thomassresearch/orchestron/wiki/Instrument-Index)

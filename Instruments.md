@@ -1,52 +1,49 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [Instrument and Effect Guide](https://github.com/thomassresearch/orchestron/wiki/Instrument-and-Effect-Guide) › Supplied Instruments
+
 # Supplied Instruments
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Supplied) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Supplied) | [Next](https://github.com/thomassresearch/orchestron/wiki/Steel-String-Waveguide)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Instrument-and-Effect-Guide) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Instrument-and-Effect-Guide) | [Next](https://github.com/thomassresearch/orchestron/wiki/Instrument-Index)
 
-These instruments respond to MIDI notes. Import and save one, add it to a performance, then use a piano roll or sequencer on its assigned channel. Each guide gives the playing behavior and controls specific to that sound.
+Choose a sound below, import and save it, then add it to a performance. Play a piano roll or sequencer on the instrument’s assigned MIDI channel. The [Basic ADSR template](https://github.com/thomassresearch/orchestron/wiki/Basic-Adsr-Midi-Instrument) is a starting point for building your own voice.
 
-## Instrument guides
+In **Perform**, select the patch in **Compact rack** and choose **Instrument controls**. To follow the signal paths shown in these guides, open the saved patch in **Instrument Design** and choose **Fit**. Zoom in to read individual ports.
+
+## Choose a starting point
+
+- For a piano part, compare the sampled [Mellow Grand](https://github.com/thomassresearch/orchestron/wiki/Jazz-Trio-Mellow-Grand), the modelled [prepiano](https://github.com/thomassresearch/orchestron/wiki/Piano-Prepiano) and [Piano Additive Synthesis](https://github.com/thomassresearch/orchestron/wiki/Piano-Additive-Synthesis).
+- For a bass line, try [Sequencer Bass](https://github.com/thomassresearch/orchestron/wiki/Sequencer-Bass) for short steps or [The Real TB303](https://github.com/thomassresearch/orchestron/wiki/The-Real-Tb303) for accents and slides.
+- For drums, choose [Roland TR808](https://github.com/thomassresearch/orchestron/wiki/Roland-Tr808) for a SoundFont kit or [World Drumkit](https://github.com/thomassresearch/orchestron/wiki/World-Drumkit) for a custom percussion map. Use [Sample Player](https://github.com/thomassresearch/orchestron/wiki/Sample-Player-Instrument) for your own recordings.
+- For a solo, try [Lake Bamboo Flute](https://github.com/thomassresearch/orchestron/wiki/Lake-Bamboo-Flute) with connected notes or [Minimoog Monophonic](https://github.com/thomassresearch/orchestron/wiki/Minimoog-Monophonic) for a synth line.
+- For a transition, hold [Event Horizon Riser](https://github.com/thomassresearch/orchestron/wiki/Event-Horizon-Riser) or play isolated [Astral Laser Zaps](https://github.com/thomassresearch/orchestron/wiki/Astral-Laser-Zaps). Both respond to notes. For processors that receive audio, see [Standard Effects](https://github.com/thomassresearch/orchestron/wiki/Standard-Effects).
+
+<a id="instrument-guides"></a>
+
+## Browse by category
+
+Choose a musical role to compare sounds, or use the alphabetical index to find a name.
 
 <!-- manual-contents:start -->
-- [Physical Steel-String Guitar](https://github.com/thomassresearch/orchestron/wiki/Steel-String-Waveguide)
-- [Ambient Techno Instruments](https://github.com/thomassresearch/orchestron/wiki/Ambient-Techno)
-- [HSB Mono](https://github.com/thomassresearch/orchestron/wiki/Hsb-Mono)
-- [Enough and Logan](https://github.com/thomassresearch/orchestron/wiki/Enough-And-Logan)
-- [Goa Trance FM Lead](https://github.com/thomassresearch/orchestron/wiki/Goa-Trance-Fm-Lead)
+- [Instruments A–Z](https://github.com/thomassresearch/orchestron/wiki/Instrument-Index)
+- [Bass](https://github.com/thomassresearch/orchestron/wiki/Bass)
+- [Leads and Solo Synths](https://github.com/thomassresearch/orchestron/wiki/Leads)
+- [Pads and Atmospheres](https://github.com/thomassresearch/orchestron/wiki/Pads)
+- [Keys and Pianos](https://github.com/thomassresearch/orchestron/wiki/Keys)
+- [Guitars and Wind Instruments](https://github.com/thomassresearch/orchestron/wiki/Guitars-Winds)
+- [Strings, Brass and Choirs](https://github.com/thomassresearch/orchestron/wiki/Ensembles)
+- [Plucks, Bells and Stabs](https://github.com/thomassresearch/orchestron/wiki/Plucks)
+- [Drums and Percussion](https://github.com/thomassresearch/orchestron/wiki/Drums)
+- [Sound Effects and Transitions](https://github.com/thomassresearch/orchestron/wiki/Sound-Fx)
+- [Samplers and Templates](https://github.com/thomassresearch/orchestron/wiki/Samplers-Templates)
 <!-- manual-contents:end -->
 
-For processors that receive audio from another instrument, see [Standard Effects](https://github.com/thomassresearch/orchestron/wiki/Standard-Effects).
+<a id="more-instrument-examples"></a>
 
-## More instrument examples
+<a id="sample-player"></a>
 
-[Almost DX7](https://github.com/thomassresearch/orchestron/wiki/Fm6-Voice) is a dry six-operator FM instrument with 32 starter sounds and an integer preset selector. Presets 13–20 add sub, rubber, fingered, picked, fretless, slap, hollow and growling basses. Presets 25–32 range from sustained wind to metallic strikes and sci-fi signals. Its FM6 editor provides eight algorithms, per-operator ADSRs and operator-6 feedback.
+<a id="minimoog-monophonic"></a>
 
-The [Analog Drumkit](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/Analog_Drumkit.orch.instrument.json) has shared
-**BD snappiness** for notes 35/36, shared **Hi-hat tuning** for 42/46, and **Snare
-tuning** for 38. Each defaults to **1**, preserving the original sound. Side stick
-37, clap 39, electric snare 40, toms 41/43/45/47/48/50, crash 49, ride 51 and
-tambourine 54 each have one individual characteristic control. New notes adopt changes.
+To compare a sampled sound with a synthesised one, try the same melody on [Sample Player](https://github.com/thomassresearch/orchestron/wiki/Sample-Player-Instrument) and [Minimoog Monophonic](https://github.com/thomassresearch/orchestron/wiki/Minimoog-Monophonic).
 
-![Analog Drumkit with its preserved controls and snappiness, tuning, decay and brightness controls](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/analog_drumkit_breakbeat_controls.png)
-
-![Lower controls including individual tom tuning and tambourine decay](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/analog_drumkit_breakbeat_controls_lower.png)
-
-### Granular Synthesis
-
-[Download Granular Synthesis](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/Granular_Synthesis.orch.instrument.json). This instrument
-exposes 30 settings for its two `grain3` streams: harmonic source shaping, grain
-windows, density and duration, pitch and phase scatter, random distributions,
-internal motion, filters, ADSR and stereo width. Pan and level use the rack mixer.
-The controls are grouped into Source, Grains, Pitch, Grain Position, Motion,
-Stereo, Filter and Envelope. Settings apply to new notes; held notes continue their initialized internal modulation.
-Import its native bundle in Instrument Design, then add it to a performance to explore the grouped controls.
-
-![Granular Synthesis controller groups](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/granular_controller_groups.png)
-
-[Minimoog Monophonic](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/Minimoog_Monophonic.orch.instrument.json) also groups its 40 controls by oscillator, modulation, noise,
-filter, envelopes and performance settings. [Ambient Wavetable Cloud](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/Ambient_Wavetable_Cloud.orch.instrument.json) groups its
-14 controls into Wavetable, Motion, Stereo, Envelope and Output & MIDI. These
-group names only organize the rack; sounds, controller IDs and saved settings
-remain unchanged.
-
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Supplied) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Supplied) | [Next](https://github.com/thomassresearch/orchestron/wiki/Steel-String-Waveguide)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Instrument-and-Effect-Guide) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Instrument-and-Effect-Guide) | [Next](https://github.com/thomassresearch/orchestron/wiki/Instrument-Index)

@@ -1,4 +1,7 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [User Manual](https://github.com/thomassresearch/orchestron/wiki/User-Manual) › [Instrument Design](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design) › Patch Toolbar and Instrument Tabs
+
 # Patch Toolbar and Instrument Tabs
 
 **Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design) | [Next](https://github.com/thomassresearch/orchestron/wiki/Opcode-Catalog-And-Documentation)

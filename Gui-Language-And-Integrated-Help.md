@@ -1,4 +1,7 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [User Manual](https://github.com/thomassresearch/orchestron/wiki/User-Manual) › [Configuration](https://github.com/thomassresearch/orchestron/wiki/Configuration) › GUI Language and Integrated Help
+
 # GUI Language and Integrated Help
 
 **Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Configuration) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Configuration) | [Next](https://github.com/thomassresearch/orchestron/wiki/Audio-Engine-Settings)
@@ -76,7 +79,7 @@ The modal includes:
 - Inputs and outputs (with detailed port descriptions)
 - Syntax/template summary
 - Tags
-- `Open Csound Reference` link to the official Csound documentation page for that opcode
+- **Open Csound Reference**, when available. For Orchestron nodes this can open a related Csound topic or an Orchestron guide. See [Using the Opcode Catalog](https://github.com/thomassresearch/orchestron/wiki/Opcode-Catalog-And-Documentation).
 
 ## Modal Behavior
 

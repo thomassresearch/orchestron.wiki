@@ -1,13 +1,14 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [Instrument and Effect Guide](https://github.com/thomassresearch/orchestron/wiki/Instrument-and-Effect-Guide) › [Standard Effects](https://github.com/thomassresearch/orchestron/wiki/Standard-Effects) › [Granular Processing](https://github.com/thomassresearch/orchestron/wiki/Granular-Fx) › Granular Capture: Stutter, Freeze and Grains
+
 # Granular Capture: Stutter, Freeze and Grains
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Standard-Effects) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Continuous-Effects) | [Next](https://github.com/thomassresearch/orchestron/wiki/Granular-Clouds)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Granular-Fx) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Granular-Fx) | [Next](https://github.com/thomassresearch/orchestron/wiki/Granular-Clouds) | [Effects A–Z](https://github.com/thomassresearch/orchestron/wiki/Effect-Index)
 
-**Granular Capture** is one continuous stereo effect with Stutter and Granular playback and a shared Freeze control. Add it as a mixer insert, feed its grouped stereo input, and route its grouped output onward. It records incoming audio continuously, even while playing a frozen snapshot. The two channels keep separate samples and share capture timing and grain positions.
+The supplied effect uses the [stereo_capture virtual opcode](https://github.com/thomassresearch/orchestron/wiki/Granular-Processing#repeat-a-slice-with-stereo_capture). The instrument adds MIDI switches and rack controls around that node.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/granular_capture_library.png" alt="Granular Capture synthesis graph in Instrument Design" width="950" style="max-width: 100%; height: auto;" />
-</p>
+Import and save the [Granular Capture instrument](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/Granular_Capture.orch.instrument.json) in **Instrument Design**. It is a continuous stereo effect with Stutter and Granular playback and a shared Freeze control. Add it as a mixer insert, feed its grouped stereo input, and route its grouped output onward. It records incoming audio continuously, even while playing a frozen snapshot. The two channels keep separate samples and share capture timing and grain positions.
 
 ## MIDI switches
 
@@ -61,6 +62,8 @@ Slice is the **stutter repeat period**, with an extra 5 ms of history captured f
 
 Mix zero preserves dry audio, with Output gain and no processing delay. Inactive playback also passes dry. Use an insert: a parallel send would duplicate dry audio while inactive. Freeze can intentionally sustain indefinitely, so send a release before the end of an offline render. Capture before enough history exists includes silence. Engine stop/restart clears both history and snapshot buffers.
 
+![Granular Capture MIDI switches, slice length and grain controls](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/supplied/granular_capture_controls.png)
+
 <a id="implementation-and-limits"></a>
 
 ## Playback limits
@@ -69,11 +72,19 @@ Each instance has its own capture history. Loop seams and state changes use shor
 
 Use normal sequencer step lengths for the MIDI switches. Extremely short on/off pulses can pass between audio updates and fail to trigger a capture. Stop/restart clears captured audio.
 
+## Instrument graph
+
+Follow the two audio channels into the [Stereo Capture virtual opcode](https://github.com/thomassresearch/orchestron/wiki/Granular-Processing#repeat-a-slice-with-stereo_capture). The MIDI switches choose when to hold or repeat a slice. The rack controls set its length and grain texture.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/granular_capture_library.png" alt="Granular Capture synthesis graph in Instrument Design" width="950" style="max-width: 100%; height: auto;" />
+</p>
+
 <a id="files-and-validation"></a>
 
 ## Download and further details
 
 - [Download Granular Capture](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/Granular_Capture.orch.instrument.json)
-- [Processor design and technical checks](https://github.com/thomassresearch/orchestron/blob/main/specifications/manual-reference/granular_capture.md)
+- [Import an instrument](https://github.com/thomassresearch/orchestron/wiki/Instrument-Import-Export#instrument-import-import-button)
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Standard-Effects) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Continuous-Effects) | [Next](https://github.com/thomassresearch/orchestron/wiki/Granular-Clouds)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Granular-Fx) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Granular-Fx) | [Next](https://github.com/thomassresearch/orchestron/wiki/Granular-Clouds) | [Effects A–Z](https://github.com/thomassresearch/orchestron/wiki/Effect-Index)

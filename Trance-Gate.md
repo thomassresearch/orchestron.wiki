@@ -1,11 +1,14 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [Instrument and Effect Guide](https://github.com/thomassresearch/orchestron/wiki/Instrument-and-Effect-Guide) › [Standard Effects](https://github.com/thomassresearch/orchestron/wiki/Standard-Effects) › [Modulation and Movement](https://github.com/thomassresearch/orchestron/wiki/Movement) › Trance Gate
+
 # Trance Gate
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Standard-Effects) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Stereo-Auto-Wah-Wah) | [Next](https://github.com/thomassresearch/orchestron/wiki/Configuration)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Movement) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Autopanner) | [Next](https://github.com/thomassresearch/orchestron/wiki/Spatial) | [Effects A–Z](https://github.com/thomassresearch/orchestron/wiki/Effect-Index)
+
+The supplied effect instrument uses the [swept_gate virtual opcode](https://github.com/thomassresearch/orchestron/wiki/Swept-Gate) to generate gate and pan signals. The surrounding graph applies them to incoming stereo audio.
 
 **Trance Gate** is a continuous stereo insert with direct MIDI gating and a swept triangle LFO. Import the [native instrument](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/Trance_Gate.orch.instrument.json), save it, and insert it on an instrument strip or Master. Both channels share the same gain envelope while keeping their audio separate. Use a serial insert: a parallel dry route continues passing ungated audio.
-
-![Trance Gate graph with swept LFO](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/trance_gate_graph.png)
 
 ## MIDI controls
 
@@ -78,10 +81,14 @@ Starting an instance does not initialize or reset either shared controller. A fr
 
 Stereo movement does not add gain or crossfeed. Random manual pan positions belong to each instance and are not saved automation, so separate renders can choose different positions.
 
+<!-- pagebreak -->
+
 ## Graph and exports
+
+Follow the gate and pan outputs from the [Swept Gate virtual opcode](https://github.com/thomassresearch/orchestron/wiki/Swept-Gate) to the left and right audio paths. The gate shapes the rhythm and the pan signal moves it across the stereo field.
+
+![Trance Gate graph with swept LFO](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/trance_gate_graph.png)
 
 Native exports preserve the graph and thirteen performance controls. MIDI and SCORE CSD exports include the processor and the same explicit-channel automation. The finite export must include enough time for the return and release: send 0 early enough, leave trailing rests, or extend the final `f 0` duration as described in the export's rendering instructions.
 
-See the [processor design and reproduction notes](https://github.com/thomassresearch/orchestron/blob/main/specifications/manual-reference/trance_gate.md) for technical details.
-
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Standard-Effects) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Stereo-Auto-Wah-Wah) | [Next](https://github.com/thomassresearch/orchestron/wiki/Configuration)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Movement) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Autopanner) | [Next](https://github.com/thomassresearch/orchestron/wiki/Spatial) | [Effects A–Z](https://github.com/thomassresearch/orchestron/wiki/Effect-Index)

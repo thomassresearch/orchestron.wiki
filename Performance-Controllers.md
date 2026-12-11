@@ -1,4 +1,7 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [User Manual](https://github.com/thomassresearch/orchestron/wiki/User-Manual) › [Performance](https://github.com/thomassresearch/orchestron/wiki/Performance) › Using Performance Controls
+
 # Using Performance Controls
 
 **Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Performance) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Audio-Mixer-And-Routing) | [Next](https://github.com/thomassresearch/orchestron/wiki/Midi-Setup-And-Inputs)
@@ -10,7 +13,7 @@ Use an instrument’s performance controls to adjust envelope times, tone or oth
 
 ## DX7 banks
 
-Open **Instrument controls** for a rack instrument that uses **fm_dx7**. Choose a **Bank**, then a **Preset**, or click **◀** and **▶** beside either selector to move one entry at a time. Bank arrows skip empty cartridge slots and keep the current preset number. The dot-matrix display shows the bank and preset numbers in smaller type, followed by the voice name on one line. Its color matches the selected instrument in the compact rack. You can switch sounds while playing. Each new note takes the current sound and held notes keep their sound through release.
+Open **Instrument controls** for a rack instrument that uses the [Orchestron virtual opcode `fm_dx7`](https://github.com/thomassresearch/orchestron/wiki/Dx7-Voice), such as the supplied [Real DX7 instrument](https://github.com/thomassresearch/orchestron/wiki/Real-Dx7). Choose a **Bank**, then a **Preset**, or click **◀** and **▶** beside either selector to move one entry at a time. Bank arrows skip empty cartridge slots and keep the current preset number. The dot-matrix display shows the bank and preset numbers in smaller type, followed by the voice name on one line. Its color matches the selected instrument in the compact rack. You can switch sounds while playing. Each new note takes the current sound and held notes keep their sound through release.
 
 Bank **00 · Factory** contains the 32 built-in presets. In any bank, **00 · Editor voice** plays the voice saved on the node. Presets **01–32** play the numbered programs in the selected bank.
 
@@ -22,19 +25,19 @@ To manage a rack instance’s cartridges, stop the instruments and open **Manage
 2. To update an occupied slot, choose **Replace .syx** or **Remove**. Removing the selected bank returns the selector to the factory bank.
 3. Click **Save** to keep your changes in the performance. It appears after a cartridge change and disappears after a successful save. You can edit several slots and save once. Use the main **Save Performance** command to keep changes to the bank and preset selections alone.
 
-Both CSD export modes include the selected settings and imported cartridges. Saving a performance keeps the original cartridge bytes. Operator envelope rates and levels from 100 to 127 play at 99.
+Save the performance to keep the imported cartridges with this rack instrument. Both CSD export modes include the selected sound and cartridges. If an imported envelope rate or level exceeds 99, it plays at 99.
 
 ![DX7 instrument controls in Arrange with search results showing bank and preset names](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/performance_dx7_banks.png)
 
 ## Define a Controller
 
-To add or wire a control, follow [Defining Performance Controls](https://github.com/thomassresearch/orchestron/wiki/Performance-Controls) in Instrument Design. The rest of this guide explains using controls already supplied by an instrument.
+To add or wire a control, follow [Performance Controller](https://github.com/thomassresearch/orchestron/wiki/Performance-Controls) in Instrument Design. The rest of this guide explains using controls already supplied by an instrument.
 
 ## Tune a Rack Instrument
 
-In Arrange, click **Controllers** in the instrument header. For an arpeggiator, use **Controllers** beside **OUT** in the ARP header. Its instrument and dedicated inserts appear in the lower panel. Choose **Back to editor** to resume your open clip or pad. For a group of instruments, open **Compact rack**, click an instrument, Shift-click others and choose **Instrument controls**. Both paths show compact knobs, integer steppers and toggles below the Arrange timeline. These controls are 10% smaller than in Mix and Rack. In Live, **Instrument controls** opens the group in Mix.
+In Arrange, click **Controllers** in the instrument header. For an arpeggiator, use **Controllers** beside **OUT** in the ARP header. Its instrument and dedicated inserts appear in the lower panel. Choose **Back to editor** to resume your open clip or pad. For a group of instruments, open **Compact rack**, click an instrument, Shift-click others and choose **Instrument controls**. Both paths show compact knobs, integer steppers and toggles below the Arrange timeline. In Live, **Instrument controls** opens the group in Mix.
 
-**Mix → Rack** shows each instance’s controls beside its assignment. Related controls may appear in labeled groups such as Filter or Envelope. The layout adjusts to browser width and zoom without losing unfinished edits. To change group names or wiring, use [Defining Performance Controls](https://github.com/thomassresearch/orchestron/wiki/Performance-Controls).
+**Mix → Rack** shows each instance’s controls beside its assignment. Related controls may appear in labeled groups such as Filter or Envelope. The layout adjusts to browser width and zoom without losing unfinished edits. To change group names or wiring, use [Performance Controller](https://github.com/thomassresearch/orchestron/wiki/Performance-Controls).
 
 ![Compact controller groups with a horizontal four-control Envelope](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/performance_controller_groups_compact.png)
 
@@ -64,12 +67,12 @@ Both **CSD (MIDI)** and **CSD (SCORE)** exports keep continuous-instrument setti
 
 For an instrument using [`midi_legato`](https://github.com/thomassresearch/orchestron/wiki/Midi-Legato), settings are sampled at the start of each **phrase**. Touching and overlapping notes keep the same voice and settings; the next note after a gap reads current values.
 
-For sound-specific settings and recipes, see [Supplied Instruments and Effects](https://github.com/thomassresearch/orchestron/wiki/Supplied). The same rack controls work across instruments, even when their parameter names differ.
+For sound-specific settings and recipes, see [Instrument and Effect Guide](https://github.com/thomassresearch/orchestron/wiki/Instrument-and-Effect-Guide). The same rack controls work across instruments, even when their parameter names differ.
 
 <a id="granular-synthesis"></a>
 <a id="stereo-chorus-depth"></a>
 
-Additional [instrument examples](https://github.com/thomassresearch/orchestron/wiki/Instruments#more-instrument-examples) and [Stereo Chorus depth](https://github.com/thomassresearch/orchestron/wiki/Standard-Effects#stereo-chorus-depth) are covered in that chapter.
+See [Supplied Instruments](https://github.com/thomassresearch/orchestron/wiki/Instruments) for more examples, or try adjusting the depth of [Stereo Chorus](https://github.com/thomassresearch/orchestron/wiki/Stereo-Chorus).
 
 ## Receive MIDI CC in a Performance
 
@@ -113,7 +116,7 @@ Untouched controls follow the patch default. After a value changes, an explicit 
 
 Controls are identified independently of their labels, so duplicate labels can appear. Changing the selected patch clears its overrides. Editing a patch range clamps saved values. Changing to Integer rounds overrides to the nearest integer (ties toward positive infinity) and clamps to the range. Changing to Bool maps values below `0.5` to `0` and values at least `0.5` to `1`. Deleting a controller removes its override. These adjustments show a notice in the rack; untouched defaults remain implicit. Standalone patch export uses defaults. Isolated [draft audition](https://github.com/thomassresearch/orchestron/wiki/Runtime-Panel-And-Compilation#audition-a-draft) starts from defaults and offers temporary compact controls; its values survive an audition restart for the same draft but never change a saved performance.
 
-The [Stereo Widener, Bit Crusher, and Harmonizer](https://github.com/thomassresearch/orchestron/wiki/Continuous-Effects) examples expose four, five, and six performance controls respectively. Check each controller’s **Live** or **Requires restart** label to see when edits take effect. Harmonizer aligns its dry signal with its measured 32 ms processing delay at 48 kHz.
+Explore width with [Stereo Widener](https://github.com/thomassresearch/orchestron/wiki/Stereo-Widener), distortion with [Bit Crusher](https://github.com/thomassresearch/orchestron/wiki/Bit-Crusher), or pitch intervals with [Harmonizer](https://github.com/thomassresearch/orchestron/wiki/Harmonizer). Check each controller’s **Live** or **Requires restart** label to see when edits take effect. Harmonizer aligns its dry signal with its measured 32 ms processing delay at 48 kHz.
 
 ## Automation from instrument clips
 

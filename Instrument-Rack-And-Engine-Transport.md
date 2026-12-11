@@ -1,4 +1,7 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [User Manual](https://github.com/thomassresearch/orchestron/wiki/User-Manual) › [Performance](https://github.com/thomassresearch/orchestron/wiki/Performance) › Instrument Rack and Engine Transport
+
 # Instrument Rack and Engine Transport
 
 **Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Performance) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Performance) | [Next](https://github.com/thomassresearch/orchestron/wiki/Sample-Player)

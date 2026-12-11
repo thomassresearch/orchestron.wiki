@@ -1,7 +1,12 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [Instrument and Effect Guide](https://github.com/thomassresearch/orchestron/wiki/Instrument-and-Effect-Guide) › [Supplied Instruments](https://github.com/thomassresearch/orchestron/wiki/Instruments) › [Leads and Solo Synths](https://github.com/thomassresearch/orchestron/wiki/Leads) › HSB Mono
+
 # HSB Mono
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Instruments) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Ambient-Techno) | [Next](https://github.com/thomassresearch/orchestron/wiki/Enough-And-Logan)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Leads) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Goa-Trance-Fm-Lead) | [Next](https://github.com/thomassresearch/orchestron/wiki/Jp-8000-Supersaw) | [Instruments A–Z](https://github.com/thomassresearch/orchestron/wiki/Instrument-Index)
+
+This supplied instrument combines the native [hsboscil oscillator](https://github.com/thomassresearch/orchestron/wiki/Oscillators-And-Resynthesis#create-a-rising-tone-with-hsboscil) with the [midi_legato virtual opcode](https://github.com/thomassresearch/orchestron/wiki/Midi-Legato) for connected notes.
 
 Import [HSB Mono](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/HSB_Mono.orch.instrument.json), add it
 to the performance rack, and route **Stereo Output → Master**. Play MIDI notes
@@ -13,6 +18,8 @@ to the performance rack, and route **Stereo Output → Master**. Play MIDI notes
 | Brightness (octaves) | −2 to +2 | 0 | 74 |
 | Legato half-time (s) | 0.001–0.5, logarithmic | 0.060 | 5 |
 | MIDI control channel | 1–16 | 16 | — |
+
+![HSB Mono octave cycle, brightness, slide time and MIDI control channel](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/supplied/hsb_mono_controls.png)
 
 Send CCs on the selected control channel, independently of the note channel.
 For each mapped controller, **value 0 recalls the rack setting**; values 1–127
@@ -33,4 +40,12 @@ spectral weighting across octaves. The amplitude envelope is 6 ms / 150 ms /
 
 [Authoring details and reproducible previews](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/hsb_mono/README.md).
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Instruments) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Ambient-Techno) | [Next](https://github.com/thomassresearch/orchestron/wiki/Enough-And-Logan)
+<!-- pagebreak -->
+
+## Instrument graph
+
+Follow the pitch from the legato node to the oscillator. The brightness and tonality controls change the blend of octaves, while a single envelope shapes the whole connected phrase.
+
+![HSB Mono pitch, oscillator and envelope paths](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/supplied/hsb_mono_graph.png)
+
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Leads) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Goa-Trance-Fm-Lead) | [Next](https://github.com/thomassresearch/orchestron/wiki/Jp-8000-Supersaw) | [Instruments A–Z](https://github.com/thomassresearch/orchestron/wiki/Instrument-Index)

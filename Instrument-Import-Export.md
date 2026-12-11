@@ -1,4 +1,7 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [User Manual](https://github.com/thomassresearch/orchestron/wiki/User-Manual) › [Instrument Design](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design) › Instrument Import / Export and CSD Export
+
 # Instrument Import / Export and CSD Export
 
 **Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Runtime-Panel-And-Compilation) | [Next](https://github.com/thomassresearch/orchestron/wiki/Supported-Opcodes)
@@ -83,7 +86,7 @@ For ZIP imports that include referenced GEN01 audio or `sfload` SoundFont assets
 
 Keep the downloaded archive intact: missing audio assets prevent import. Default limits are 256 MiB for the compressed file, 128 MiB for its instrument/performance definitions, 512 ZIP entries, and 256 MiB total unpacked content. An installation may use different limits; the import error identifies the rejected input.
 
-Instrument Type survives export/import. Older bundles infer Continuous for always-on instruments and Melody for unmatched MIDI instruments. For format and deployment details, see the [technical reference](https://github.com/thomassresearch/orchestron/blob/main/specifications/manual-reference/instrument_import_export.md).
+Instrument Type survives export/import. Older bundles infer Continuous for always-on instruments and Melody for unmatched MIDI instruments.
 
 ## Instrument Bundle vs Performance Bundle
 

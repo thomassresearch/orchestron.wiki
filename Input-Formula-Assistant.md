@@ -1,7 +1,10 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [User Manual](https://github.com/thomassresearch/orchestron/wiki/User-Manual) › [Instrument Design](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design) › Input Formula Assistant
+
 # Input Formula Assistant
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Graph-Editor) | [Next](https://github.com/thomassresearch/orchestron/wiki/Gen-Table-Editor)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Graph-Editor) | [Next](https://github.com/thomassresearch/orchestron/wiki/Csound-Opcodes)
 
 The Input Formula Assistant shows the effective value of an input and lets you edit a constant or define how incoming signals are combined.
 
@@ -133,8 +136,7 @@ Collapsed Stereo Output blocks preserve the values and formulas on their underly
 
 - Inputs resolve in this order: saved formula → connected signals → stored value → catalog default → unset.
 - If multiple connections target one input and **no** formula is defined, Orchestron falls back to summing the inbound signals.
-- If a formula exists, the compiler resolves the token bindings and compiles the expression.
-- Formula validation also happens backend-side, so invalid formulas fail compile with diagnostics.
+- If compilation fails, check that the formula still refers to connected inputs and that the result has the rate the destination requires.
 
 ## Formula Examples
 
@@ -168,4 +170,4 @@ abs(in1)
 sr * 0.5
 ```
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Graph-Editor) | [Next](https://github.com/thomassresearch/orchestron/wiki/Gen-Table-Editor)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Graph-Editor) | [Next](https://github.com/thomassresearch/orchestron/wiki/Csound-Opcodes)

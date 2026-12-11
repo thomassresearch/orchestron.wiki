@@ -1,7 +1,12 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [Instrument and Effect Guide](https://github.com/thomassresearch/orchestron/wiki/Instrument-and-Effect-Guide) › [Standard Effects](https://github.com/thomassresearch/orchestron/wiki/Standard-Effects) › [Filters and Equalization](https://github.com/thomassresearch/orchestron/wiki/Filters-Eq) › Parametric Equalizer
+
 # Parametric Equalizer
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Standard-Effects) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Autopanner) | [Next](https://github.com/thomassresearch/orchestron/wiki/Continuous-Effects)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Filters-Eq) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Filters-Eq) | [Next](https://github.com/thomassresearch/orchestron/wiki/Stereo-Moog-Filter) | [Effects A–Z](https://github.com/thomassresearch/orchestron/wiki/Effect-Index)
+
+The supplied effect instrument uses fourteen [pareq opcodes](https://github.com/thomassresearch/orchestron/wiki/Filters-And-Equalization#adjust-a-band-with-pareq), one per band on each channel. Each rack gain control adjusts the matching pair.
 
 [Download Parametric Equalizer](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/Parametric_Equalizer.orch.instrument.json)
 and import it using **Instrument Design → Import**. This continuous stereo effect
@@ -60,14 +65,8 @@ The earlier graph summed three full-range EQ outputs in parallel. At neutral
 settings this produced amplitude gain 3, or **+9.54 dB**. The new cascade corrects
 that behavior, so existing mixes can sound quieter and their EQ curves change.
 
-The original three controller IDs are retained, with centers changing from
-100 → 63 Hz, 600 → 400 Hz and 1.2 → 1 kHz. Four new bands default to zero.
-When updating an older library manually, convert any stored amplitude override
-with `20 * log10(old value)`; for example, 2 becomes +6.0206 dB and 0.2 becomes
-−13.9794 dB. Range clamping alone does not convert units. Keep a backup of old
-performances and reload open browser sessions after migration.
+The original bands now center on 63 Hz, 400 Hz and 1 kHz, down from 100 Hz, 600 Hz and 1.2 kHz. The four extra bands start at 0 dB. Back up the performance before updating. Play a familiar passage and check the level with the EQ bypassed and enabled.
 
-See the [example and validation guide](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/parametric_equalizer/README.md)
-for the preserved original graph, rebuild commands and audio checks.
+If you need to enter an old amplitude setting in decibels, use `20 × log10(amplitude)`. For example, 2 becomes +6.02 dB and 0.2 becomes −13.98 dB.
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Standard-Effects) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Autopanner) | [Next](https://github.com/thomassresearch/orchestron/wiki/Continuous-Effects)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Filters-Eq) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Filters-Eq) | [Next](https://github.com/thomassresearch/orchestron/wiki/Stereo-Moog-Filter) | [Effects A–Z](https://github.com/thomassresearch/orchestron/wiki/Effect-Index)

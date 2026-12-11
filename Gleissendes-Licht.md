@@ -1,0 +1,37 @@
+<!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [Instrument and Effect Guide](https://github.com/thomassresearch/orchestron/wiki/Instrument-and-Effect-Guide) › [Supplied Instruments](https://github.com/thomassresearch/orchestron/wiki/Instruments) › [Leads and Solo Synths](https://github.com/thomassresearch/orchestron/wiki/Leads) › Gleissendes Licht
+
+# Gleissendes Licht
+
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Leads) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Pwm-Lead) | [Next](https://github.com/thomassresearch/orchestron/wiki/Goa-Ray-Lead) | [Instruments A–Z](https://github.com/thomassresearch/orchestron/wiki/Instrument-Index)
+
+Play a line from C3 to C6 with alternating soft and hard attacks. Each fresh note starts a bright metallic ripple above a quieter, steady pitch.
+
+## Play the instrument
+
+[Download Gleissendes Licht](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/Gleissendes_Licht.orch.instrument.json) and import the file in **Instrument Design → File → Import**. Save the instrument. With the engine stopped, add it in **Perform → Mix → Rack** and route its stereo output to **Master**.
+
+## Performance controls
+
+Increase **Brilliance** until the upper harmonics stand out. **Motion** changes the ripple. Shorten **Release** for quick repeated notes or lengthen it to join a slower melody.
+
+| Control | Range | Default |
+| --- | --- | --- |
+| Brilliance | 1.4 to 4.8 | 2.8 |
+| Motion | 0 to 0.65 | 0.36 |
+| Release (s) | 0.06 to 0.9 | 0.26 |
+
+![Gleissendes Licht controls in Perform](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/supplied/gleissendes_licht_controls.png)
+
+<!-- pagebreak -->
+
+## Instrument graph
+
+A bright FM layer and a quieter oscillator meet before filtering and panning. The envelope and slow modulation change the FM spectrum while the lower tone anchors the note.
+
+![Gleissendes Licht signal path in Instrument Design](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/supplied/gleissendes_licht_graph.png)
+
+Find the Csound FM oscillator `foscili` in the [oscillator reference](https://github.com/thomassresearch/orchestron/wiki/Supported-Opcodes#oscillator).
+
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Leads) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Pwm-Lead) | [Next](https://github.com/thomassresearch/orchestron/wiki/Goa-Ray-Lead) | [Instruments A–Z](https://github.com/thomassresearch/orchestron/wiki/Instrument-Index)

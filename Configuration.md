@@ -1,7 +1,10 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [User Manual](https://github.com/thomassresearch/orchestron/wiki/User-Manual) › Configuration
+
 # Configuration
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Home) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Trance-Gate) | [Next](https://github.com/thomassresearch/orchestron/wiki/Gui-Language-And-Integrated-Help)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/User-Manual) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Supplied-Workflows) | [Next](https://github.com/thomassresearch/orchestron/wiki/Gui-Language-And-Integrated-Help)
 
 <a id="what-is-covered"></a>
 
@@ -28,4 +31,4 @@ If you want to connect a keyboard or another MIDI application, follow [MIDI Setu
 
 ![The Audio settings page](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/config.png)
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Home) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Trance-Gate) | [Next](https://github.com/thomassresearch/orchestron/wiki/Gui-Language-And-Integrated-Help)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/User-Manual) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Supplied-Workflows) | [Next](https://github.com/thomassresearch/orchestron/wiki/Gui-Language-And-Integrated-Help)

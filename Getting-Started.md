@@ -1,7 +1,10 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [User Manual](https://github.com/thomassresearch/orchestron/wiki/User-Manual) › Getting Started
+
 # Getting Started
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Home) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Home) | [Next](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/User-Manual) | [Previous](https://github.com/thomassresearch/orchestron/wiki/User-Manual) | [Next](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design)
 
 This walkthrough creates a playable instrument and a short song using only the browser. Start with Orchestron open, your speakers or headphones at a modest level, and the GUI language set to English if you want labels to match this manual. An empty library is fine.
 
@@ -68,4 +71,4 @@ Reload recovery is useful, but use explicit saves for work you intend to keep. S
 - In **Arrange**, check that the playhead crosses the saved notes and that the lane targets **CH01 · First Sound**.
 - In **Mix → Routing**, follow First Sound to Master. In **Mix → Mixer**, check both mute buttons, gains and meters. See [Live Status and Troubleshooting](https://github.com/thomassresearch/orchestron/wiki/Live-Status-And-Safety-Controls).
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Home) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Home) | [Next](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/User-Manual) | [Previous](https://github.com/thomassresearch/orchestron/wiki/User-Manual) | [Next](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design)

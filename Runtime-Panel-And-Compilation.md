@@ -1,7 +1,10 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [User Manual](https://github.com/thomassresearch/orchestron/wiki/User-Manual) › [Instrument Design](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design) › Runtime Panel and Compilation Workflow
+
 # Runtime Panel and Compilation Workflow
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Performance-Controls) | [Next](https://github.com/thomassresearch/orchestron/wiki/Instrument-Import-Export)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Control-Flow) | [Next](https://github.com/thomassresearch/orchestron/wiki/Instrument-Import-Export)
 
 The Runtime panel supports live testing of the current patch and exposes compile/runtime diagnostics for the unified browser-clock runtime.
 
@@ -10,7 +13,7 @@ The Runtime panel supports live testing of the current patch and exposes compile
 - `MIDI Input` selector
 - `Compile Output` (generated ORC)
 - `Browser Audio` status for browser-clock mode
-- `Session Events` log (recent backend/runtime events)
+- `Session Events` log (recent playback and connection messages)
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/instrument_runtime_panel_browser_clock_active.png" alt="Runtime panel with active browser-clock PCM status, queue diagnostics and session events" width="560" style="max-width: 100%; height: auto;" />
@@ -35,7 +38,7 @@ After compiling a patch, the panel shows the generated ORC text.
 This is useful for:
 
 - Verifying the compiled signal chain
-- Understanding how formulas/GEN/meta-opcodes are rendered
+- Checking the Csound code for your input formulas and GEN tables
 - Debugging compile issues with concrete generated code
 
 A compilable patch must contain at least one audio output sink: either `outs` for direct stereo output or `outleta` for named audio routing into another instrument. This allows source instruments to feed always-on effects without also writing directly to the final stereo output.
@@ -128,7 +131,7 @@ Continuous generators start immediately. If there is no note-triggered instrumen
 
 Stopping audition releases held notes, removes the temporary session and restores the original performance playhead with transport stopped. Restart that performance explicitly when ready. Switching instruments or leaving Instrument Design also ends audition. Temporary patches, test sources and routes are never saved into the library.
 
-The FM6 and DX7 voice editors show the keyboard during audition. The DX7 editor also shows the audition toggle and the instrument’s temporary performance controls. Each new audition note plays the current DX7 editor voice. In Perform, choose the bank and preset in **Instrument controls**. Each note keeps the sound it had at key-down through release. **Cancel** restores the opening editor voice for subsequent notes. [FM6 voice editor](https://github.com/thomassresearch/orchestron/wiki/Fm6-Voice#design-a-voice) · [DX7 voice editor](https://github.com/thomassresearch/orchestron/wiki/Opcode-Catalog-And-Documentation#load-a-dx7-voice)
+The FM6 and DX7 voice editors show the keyboard during audition. The DX7 editor also shows the audition toggle and the instrument’s temporary performance controls. Each new audition note plays the current DX7 editor voice. In Perform, choose the bank and preset in **Instrument controls**. Each note keeps the sound it had at key-down through release. **Cancel** restores the opening editor voice for subsequent notes. [FM6 voice editor](https://github.com/thomassresearch/orchestron/wiki/Fm6-Voice#design-a-voice) · [DX7 voice editor](https://github.com/thomassresearch/orchestron/wiki/Dx7-Voice)
 
 For other graph edits during audition, a **Draft changed** message reminds you to stop and restart audition to hear the updated draft. Performance controls continue to address the running snapshot until then.
 
@@ -136,4 +139,4 @@ For other graph edits during audition, a **Draft changed** message reminds you t
 
 The mini keyboard initially shows the octave containing the first MIDI-number Switch case (36 for Drumset); other patches start at 60. Play 38 or 42 to test other drums, or an unmatched note to check Default Silence. Use the octave buttons to reach other pitches. See the [Branching guide](https://github.com/thomassresearch/orchestron/wiki/Control-Flow).
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Performance-Controls) | [Next](https://github.com/thomassresearch/orchestron/wiki/Instrument-Import-Export)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Instrument-Design) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Control-Flow) | [Next](https://github.com/thomassresearch/orchestron/wiki/Instrument-Import-Export)

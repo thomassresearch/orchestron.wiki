@@ -1,4 +1,7 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [User Manual](https://github.com/thomassresearch/orchestron/wiki/User-Manual) › [Performance](https://github.com/thomassresearch/orchestron/wiki/Performance) › MIDI Controllers
+
 # MIDI Controllers
 
 **Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Performance) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Piano-Rolls) | [Next](https://github.com/thomassresearch/orchestron/wiki/Multitrack-Arranger)

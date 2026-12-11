@@ -1,11 +1,14 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
-# Physical Steel-String Guitar
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Instruments) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Instruments) | [Next](https://github.com/thomassresearch/orchestron/wiki/Ambient-Techno)
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [Instrument and Effect Guide](https://github.com/thomassresearch/orchestron/wiki/Instrument-and-Effect-Guide) › [Supplied Instruments](https://github.com/thomassresearch/orchestron/wiki/Instruments) › [Guitars and Wind Instruments](https://github.com/thomassresearch/orchestron/wiki/Guitars-Winds) › Steel String Guitar — Physical Model
+
+# Steel String Guitar — Physical Model
+
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Guitars-Winds) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Legato-Instruments) | [Next](https://github.com/thomassresearch/orchestron/wiki/Steel-String-Polyphonic) | [Instruments A–Z](https://github.com/thomassresearch/orchestron/wiki/Instrument-Index)
 
 **Steel String Guitar — Physical Model** is a polyphonic Melody instrument.
 Each note has its own pluck and string state. Overlapping notes and manually timed
-strums ring independently. The two existing steel-string guitars remain available.
+strums ring independently. For a slide across frets, try [Steel String Guitar — Legato](https://github.com/thomassresearch/orchestron/wiki/Legato-Instruments).
 
 Import `Steel_String_Guitar_Physical_Model.orch.instrument.json` from the
 [native instrument download](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/Steel_String_Guitar_Physical_Model.orch.instrument.json),
@@ -13,9 +16,11 @@ add it to Perform, and route its Stereo Output to Master. The output is centered
 and dry. Play E2–E6 for the intended register; use note lengths to control damping.
 There is no legato, sample playback, convolution, reverb, or pitch-transposition stage.
 
+For the underlying virtual opcodes, see [Waveguide String and Instance Noise](https://github.com/thomassresearch/orchestron/wiki/Waveguide-String). The Physical Model uses `waveguide_string`. Independent Plucks adds `instance_noise` for separate noise and seed sequences.
+
 ## Playing controls
 
-For a duet, import [Steel String Guitar — Independent Plucks](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/Steel_String_Guitar_Independent_Plucks.orch.instrument.json) or the complete [Sunlit Strings performance](https://github.com/thomassresearch/orchestron/blob/main/examples/performances/Sunlit_Strings_Independent_Plucks.orch.json). Each rack assignment generates its own pick noise and a new string seed on every note. The same notes played from an engine restart reproduce the same attacks. With **Parallel playback** enabled, the two guitars can use separate workers while sharing the reverb.
+For a duet, compare [Independent Plucks](https://github.com/thomassresearch/orchestron/wiki/Steel-String-Independent-Plucks).
 
 These are [per-instance performance settings](https://github.com/thomassresearch/orchestron/wiki/Performance-Controllers).
 Changes apply to new notes; held notes retain their settings.
@@ -41,7 +46,7 @@ The editable graph separates the pluck, string model, body resonance and output 
 
 <a id="string-interface"></a>
 
-The [string model technical reference](https://github.com/thomassresearch/orchestron/blob/main/specifications/manual-reference/steel_string_waveguide.md) describes its inputs, physical model, stability and measurements.
+<!-- pagebreak -->
 
 ## Graph and controls
 
@@ -49,9 +54,13 @@ The [string model technical reference](https://github.com/thomassresearch/orches
 
 ![Eight performance controls](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/steel_string_waveguide_controls.jpg)
 
-## Verification and previews
+<a id="independent-plucks"></a>
 
-Judge the sound in your own arrangement: dry instrument previews do not include a recorded guitar's microphone, room or overlapping strings. The technical reference above describes the measurements and comparisons.
+For separately varied attacks on two guitars, see [Independent Plucks](https://github.com/thomassresearch/orchestron/wiki/Steel-String-Independent-Plucks).
+
+## Listen in context
+
+Play the guitar dry first, then add a little room reverb and try overlapping notes. Compare the attack and decay against the other instruments in your arrangement.
 
 ## References
 
@@ -59,4 +68,4 @@ Judge the sound in your own arrangement: dry instrument previews do not include 
 - [Csound deltap3](https://csound.com/docs/manual/deltap3.html): fractional delay taps.
 - [Csound setksmps](https://csound.com/docs/manual/setksmps.html): local sample processing.
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Instruments) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Instruments) | [Next](https://github.com/thomassresearch/orchestron/wiki/Ambient-Techno)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Guitars-Winds) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Legato-Instruments) | [Next](https://github.com/thomassresearch/orchestron/wiki/Steel-String-Polyphonic) | [Instruments A–Z](https://github.com/thomassresearch/orchestron/wiki/Instrument-Index)

@@ -1,7 +1,10 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [Instrument and Effect Guide](https://github.com/thomassresearch/orchestron/wiki/Instrument-and-Effect-Guide) › [Standard Effects](https://github.com/thomassresearch/orchestron/wiki/Standard-Effects) › [Delay and Reverb](https://github.com/thomassresearch/orchestron/wiki/Delay-Reverb) › Stereo Delay
+
 # Stereo Delay
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Standard-Effects) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Tube-Overdrive) | [Next](https://github.com/thomassresearch/orchestron/wiki/Stereo-Flanger)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Delay-Reverb) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Delay-Reverb) | [Next](https://github.com/thomassresearch/orchestron/wiki/Reverse-Echo) | [Effects A–Z](https://github.com/thomassresearch/orchestron/wiki/Effect-Index)
 
 [Download Stereo Delay](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/Stereo_Delay.orch.instrument.json)
 and import it using **Instrument Design → Import**. This continuous stereo effect
@@ -31,6 +34,8 @@ or downstream mixer.
 | Feedback | 0 | 0.9 | 0.5 | Linear |
 | Stereo | 0 | 1 | 0.5 | Linear |
 
+![Stereo Delay tempo, beat interval, feedback and stereo spread](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/supplied/stereo_delay_controls.png)
+
 **Tempo and Beats** set the interval to `60 × Beats / Tempo` seconds, rounded to
 the nearest audio sample. At 120 BPM, Beats 1 means 0.5 seconds and Beats 4 means
 2 seconds. Fractional Beats are supported. The full range is approximately
@@ -58,12 +63,12 @@ Open the saved instrument in Instrument Design to explore its delay paths and pe
 
 ![Stereo Delay graph with its four performance controllers](https://raw.githubusercontent.com/wiki/thomassresearch/orchestron/orchestron-screenshots/stereo_delay_graph.png)
 
-The graph uses existing `delay`, `flanger`, `upsamp`, `mix2`, `inleta`, `outleta`
-and `perf_controller` nodes. See the [example and validation guide](https://github.com/thomassresearch/orchestron/blob/main/examples/instruments/stereo_delay/README.md)
-for graph details. Long intervals with high Feedback need long
+The patch uses native Csound opcodes `delay` and `flanger` for the echoes, `upsamp` for signal conversion, and `inleta` and `outleta` for routing. Orchestron’s `mix2` combines signals, and its [perf_controller virtual opcode](https://github.com/thomassresearch/orchestron/wiki/Performance-Controls) exposes the rack controls.
+
+Long intervals with high Feedback need long
 render tails; the instrument does not extend the export duration automatically.
 
 References: [Csound flanger](https://csound.com/docs/manual/flanger.html),
 [Csound delay](https://csound.com/docs/manual/delay.html).
 
-**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Standard-Effects) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Tube-Overdrive) | [Next](https://github.com/thomassresearch/orchestron/wiki/Stereo-Flanger)
+**Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Delay-Reverb) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Delay-Reverb) | [Next](https://github.com/thomassresearch/orchestron/wiki/Reverse-Echo) | [Effects A–Z](https://github.com/thomassresearch/orchestron/wiki/Effect-Index)

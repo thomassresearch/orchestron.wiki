@@ -1,4 +1,7 @@
 <!-- Generated from documentation/ by sync_github_wiki.mjs -->
+
+[Home](https://github.com/thomassresearch/orchestron/wiki/Home) › [User Manual](https://github.com/thomassresearch/orchestron/wiki/User-Manual) › [Configuration](https://github.com/thomassresearch/orchestron/wiki/Configuration) › Saving, Workspace Recovery and Defaults
+
 # Saving, Workspace Recovery and Defaults
 
 **Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Configuration) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Browser-Clock-Latency) | [Next](https://github.com/thomassresearch/orchestron/wiki/Appendix)
@@ -62,7 +65,5 @@ Internal MIDI works without a keyboard. Select external MIDI explicitly when nee
 Supported older files receive defaults for settings they did not contain. Review the mixer and Master routes after import, then save a fresh native backup. Keep the original file until you have checked playback.
 
 If a save or import reports a size limit, retain your current draft, reduce unnecessary material or assets, and try again. Server limits protect storage; a failed save is not confirmation that your library has been updated.
-
-For technical storage and migration details, see the [persistence reference](https://github.com/thomassresearch/orchestron/blob/main/specifications/manual-reference/persistence_and_defaults.md).
 
 **Navigation:** [Up](https://github.com/thomassresearch/orchestron/wiki/Configuration) | [Previous](https://github.com/thomassresearch/orchestron/wiki/Browser-Clock-Latency) | [Next](https://github.com/thomassresearch/orchestron/wiki/Appendix)
