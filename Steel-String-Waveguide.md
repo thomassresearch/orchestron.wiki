@@ -23,7 +23,7 @@ For the underlying virtual opcodes, see [Waveguide String and Instance Noise](ht
 For a duet, compare [Independent Plucks](https://github.com/thomassresearch/orchestron/wiki/Steel-String-Independent-Plucks).
 
 These are [per-instance performance settings](https://github.com/thomassresearch/orchestron/wiki/Performance-Controllers).
-Changes apply to new notes; held notes retain their settings.
+Turn **Body resonance** while a chord rings to change the strength of the wooden-body resonances. The other seven controls take effect with the next pluck.
 
 | Control | Range | Default | Effect |
 | --- | --- | --- | --- |
